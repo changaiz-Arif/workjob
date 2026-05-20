@@ -1,0 +1,681 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+ 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WorkBridge — Local Jobs, Real Opportunities</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --ink: #1A1208;
+      --amber: #E8A020;
+      --amber-light: #FDF0D5;
+      --rust: #C0461A;
+      --sage: #4A7B5F;
+      --sage-light: #EAF2EC;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+    h1,h2,h3,.display { font-family: 'Playfair Display', serif; }
+
+    /* NAV */
+    nav { background: var(--ink); }
+    .nav-link { color: #C8BFB0; transition: color .2s; }
+    .nav-link:hover { color: var(--amber); }
+    .btn-primary { background: var(--amber); color: var(--ink); font-weight: 600; border-radius: 4px; transition: background .2s, transform .15s; }
+    .btn-primary:hover { background: #d4901a; transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); font-weight: 600; border-radius: 4px; transition: background .2s; }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    /* HERO */
+    .hero-bg {
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse 60% 60% at 70% 50%, #3a2a0a 0%, transparent 70%);
+    }
+    .hero-tag { background: var(--amber); color: var(--ink); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:3px 10px; border-radius:2px; display:inline-block; }
+    .search-box { background:#fff; border:2px solid #E5DDD0; border-radius:6px; }
+    .search-box:focus-within { border-color: var(--amber); }
+
+    /* STATS BAR */
+    .stat-bar { background: var(--amber-light); border-top: 1px solid #E8D8B0; border-bottom: 1px solid #E8D8B0; }
+
+    /* SECTION TITLES */
+    .section-label { font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; font-weight:600; color: var(--sage); }
+
+    /* JOB CARD */
+    .job-card { background:#fff; border:1px solid #EAE4DA; border-radius:8px; transition: box-shadow .2s, transform .2s; }
+    .job-card:hover { box-shadow: 0 8px 30px rgba(26,18,8,.10); transform: translateY(-3px); }
+    .badge { font-size:.68rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border-radius:3px; padding:2px 8px; }
+    .badge-full { background:#E8F5EC; color:#2D7A4A; }
+    .badge-part { background:#FEF3E2; color:#B05D0A; }
+    .badge-remote { background:#EAF0FE; color:#3255B5; }
+    .badge-govt { background:#F3EFFE; color:#6B35C0; }
+
+    /* CATEGORY CARD */
+    .cat-card { border-radius:8px; border:1px solid #EAE4DA; transition: transform .2s, box-shadow .2s; cursor:pointer; }
+    .cat-card:hover { transform:translateY(-4px); box-shadow: 0 10px 28px rgba(26,18,8,.1); }
+
+    /* FILTER SIDEBAR */
+    .filter-chip { border:1px solid #DDD4C5; border-radius:4px; font-size:.8rem; cursor:pointer; transition: background .15s, border-color .15s; }
+    .filter-chip:hover, .filter-chip.active { background: var(--amber); border-color: var(--amber); color: var(--ink); font-weight:600; }
+
+    /* FORM */
+    .form-input { background:#fff; border:1.5px solid #DDD4C5; border-radius:5px; width:100%; padding:.55rem .85rem; font-family:'DM Sans',sans-serif; font-size:.92rem; transition: border-color .2s; }
+    .form-input:focus { outline:none; border-color: var(--amber); }
+    label { font-size:.84rem; font-weight:500; color:#5A4E3C; display:block; margin-bottom:.35rem; }
+
+    /* PAGE SECTIONS */
+    section { padding: 72px 0; }
+    .divider { height:1px; background: linear-gradient(90deg, transparent, #DDD4C5 30%, #DDD4C5 70%, transparent); }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: #C8BFB0; }
+    .footer-link { color:#C8BFB0; font-size:.88rem; transition:color .2s; }
+    .footer-link:hover { color: var(--amber); }
+
+    /* MODAL */
+    .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(10,8,4,.7); z-index:100; align-items:center; justify-content:center; }
+    .modal-backdrop.open { display:flex; }
+
+    /* TABS */
+    .tab-btn { border-bottom:2px solid transparent; padding:.5rem 1rem; font-size:.9rem; font-weight:500; color:#7A6E60; cursor:pointer; transition: color .2s, border-color .2s; }
+    .tab-btn.active { color:var(--ink); border-color:var(--amber); font-weight:600; }
+
+    /* Animations */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp .5s ease both; }
+    .delay-1 { animation-delay:.1s; }
+    .delay-2 { animation-delay:.2s; }
+    .delay-3 { animation-delay:.3s; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="sticky top-0 z-50 shadow-lg">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="#home" onclick="showPage('home')" class="flex items-center gap-2 cursor-pointer">
+      <div class="w-8 h-8 rounded bg-amber-400 flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="9" rx="1.5" stroke="#1A1208" stroke-width="1.5"/><path d="M5 3V2.5a3 3 0 016 0V3" stroke="#1A1208" stroke-width="1.5"/><path d="M2 7h12" stroke="#1A1208" stroke-width="1.2"/></svg>
+      </div>
+      <span class="font-bold text-white text-lg tracking-tight" style="font-family:'Playfair Display',serif;">Work<span style="color:#E8A020;">Bridge</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-6">
+      <a onclick="showPage('home')" class="nav-link text-sm cursor-pointer">Home</a>
+      <a onclick="showPage('jobs')" class="nav-link text-sm cursor-pointer">Find Jobs</a>
+      <a onclick="showPage('categories')" class="nav-link text-sm cursor-pointer">Categories</a>
+      <a onclick="showPage('about')" class="nav-link text-sm cursor-pointer">About</a>
+      <a onclick="showPage('contact')" class="nav-link text-sm cursor-pointer">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="showModal('login')" class="text-sm px-4 py-2 btn-outline" style="border-color:#C8BFB0;color:#C8BFB0;" onmouseover="this.style.background='#C8BFB0';this.style.color='#1A1208'" onmouseout="this.style.background='transparent';this.style.color='#C8BFB0'">Log In</button>
+      <button onclick="showModal('signup')" class="btn-primary text-sm px-4 py-2">Sign Up</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE: HOME -->
+<!-- ═══════════════════════════════════════ -->
+<div id="page-home">
+
+  <!-- HERO -->
+  <div class="hero-bg relative" style="padding:100px 0 80px;">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10">
+      <div class="fade-up">
+        <div class="hero-tag mb-5">🇵🇰 Local Opportunities · Quetta & Beyond</div>
+        <h1 class="text-5xl md:text-6xl font-black text-white leading-tight mb-5" style="font-family:'Playfair Display',serif;">Find Work<br/><em style="color:#E8A020;">That Matters</em></h1>
+        <p class="text-lg mb-8" style="color:#BDB4A4;">Connect with employers in your city. Browse verified local jobs across government, tech, education, sales, and more.</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button onclick="showPage('jobs')" class="btn-primary px-8 py-3 text-base">Browse All Jobs →</button>
+          <button onclick="showPage('post')" class="px-8 py-3 text-base rounded" style="border:1.5px solid #C8BFB0;color:#C8BFB0;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='transparent'">Post a Job</button>
+        </div>
+      </div>
+      <!-- Search Box -->
+      <div class="fade-up delay-2 bg-white rounded-xl shadow-2xl p-8">
+        <p class="font-semibold text-sm mb-4" style="color:#5A4E3C;">Quick Job Search</p>
+        <div class="space-y-4">
+          <div class="search-box flex items-center gap-3 px-4 py-3">
+            <svg width="16" height="16" fill="none" stroke="#9A8F80" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Job title, keyword…" class="flex-1 outline-none text-sm bg-transparent"/>
+          </div>
+          <div class="search-box flex items-center gap-3 px-4 py-3">
+            <svg width="16" height="16" fill="none" stroke="#9A8F80" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input type="text" placeholder="Location (city, district…)" class="flex-1 outline-none text-sm bg-transparent"/>
+          </div>
+          <select class="form-input">
+            <option value="">All Categories</option>
+            <option>Information Technology</option>
+            <option>Education & Teaching</option>
+            <option>Government / Civil Service</option>
+            <option>Sales & Marketing</option>
+            <option>Healthcare</option>
+            <option>Finance & Accounting</option>
+            <option>Engineering</option>
+          </select>
+          <button onclick="showPage('jobs')" class="btn-primary w-full py-3 text-sm">Search Jobs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stat-bar">
+    <div class="max-w-7xl mx-auto px-6 py-5 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div><p class="text-2xl font-bold" style="font-family:'Playfair Display',serif;color:#1A1208;">1,240+</p><p class="text-xs text-gray-500 mt-0.5">Active Jobs</p></div>
+      <div><p class="text-2xl font-bold" style="font-family:'Playfair Display',serif;color:#1A1208;">380+</p><p class="text-xs text-gray-500 mt-0.5">Employers</p></div>
+      <div><p class="text-2xl font-bold" style="font-family:'Playfair Display',serif;color:#1A1208;">8</p><p class="text-xs text-gray-500 mt-0.5">Job Categories</p></div>
+      <div><p class="text-2xl font-bold" style="font-family:'Playfair Display',serif;color:#1A1208;">94%</p><p class="text-xs text-gray-500 mt-0.5">Placement Rate</p></div>
+    </div>
+  </div>
+
+  <!-- FEATURED JOBS PREVIEW -->
+  <section>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <p class="section-label mb-2">Handpicked for You</p>
+          <h2 class="text-3xl font-bold" style="font-family:'Playfair Display',serif;">Featured Jobs</h2>
+        </div>
+        <button onclick="showPage('jobs')" class="text-sm font-semibold" style="color:#C0461A;">View All →</button>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5" id="featured-jobs"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES PREVIEW -->
+  <section style="background:#fff;padding:64px 0;">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <p class="section-label mb-2">Explore by Field</p>
+        <h2 class="text-3xl font-bold" style="font-family:'Playfair Display',serif;">Browse Categories</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="home-cats"></div>
+    </div>
+  </section>
+
+  <!-- QUICK ACTIONS -->
+  <section>
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="rounded-xl p-8" style="background:#1A1208;color:#FAF7F2;">
+          <div class="text-3xl mb-4">🔍</div>
+          <h3 class="text-2xl font-bold mb-3" style="font-family:'Playfair Display',serif;">Looking for a Job?</h3>
+          <p class="text-sm mb-6" style="color:#BDB4A4;">Browse hundreds of local opportunities across multiple sectors. Create a profile and get noticed by top employers.</p>
+          <button onclick="showModal('signup')" class="btn-primary px-6 py-2.5 text-sm">Create Job Seeker Account</button>
+        </div>
+        <div class="rounded-xl p-8" style="background:#E8A020;">
+          <div class="text-3xl mb-4">📢</div>
+          <h3 class="text-2xl font-bold mb-3" style="font-family:'Playfair Display',serif;">Hiring Talent?</h3>
+          <p class="text-sm mb-6" style="color:#6B4200;">Reach thousands of qualified local candidates. Post your job listing in minutes and start receiving applications.</p>
+          <button onclick="showPage('post')" class="px-6 py-2.5 text-sm font-semibold rounded" style="background:#1A1208;color:#FAF7F2;">Post a Job Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE: FIND JOBS -->
+<!-- ═══════════════════════════════════════ -->
+<div id="page-jobs" class="hidden">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="mb-8">
+      <p class="section-label mb-1">Opportunities Await</p>
+      <h2 class="text-3xl font-bold" style="font-family:'Playfair Display',serif;">Browse All Jobs</h2>
+    </div>
+    <div class="flex flex-col md:flex-row gap-8">
+      <!-- Sidebar Filters -->
+      <aside class="md:w-64 shrink-0">
+        <div class="bg-white rounded-xl border border-gray-100 p-6 sticky top-20">
+          <p class="font-semibold text-sm mb-4">Filters</p>
+          <div class="mb-5">
+            <div class="search-box flex items-center gap-2 px-3 py-2.5">
+              <svg width="14" height="14" fill="none" stroke="#9A8F80" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" placeholder="Search jobs…" class="flex-1 outline-none text-sm bg-transparent"/>
+            </div>
+          </div>
+          <div class="mb-5">
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Job Type</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="filter-chip px-3 py-1.5 active">All</span>
+              <span class="filter-chip px-3 py-1.5">Full-time</span>
+              <span class="filter-chip px-3 py-1.5">Part-time</span>
+              <span class="filter-chip px-3 py-1.5">Remote</span>
+              <span class="filter-chip px-3 py-1.5">Contract</span>
+            </div>
+          </div>
+          <div class="mb-5">
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Category</p>
+            <div class="space-y-1.5 text-sm">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked class="accent-amber-500"/> IT & Software</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"/> Education</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"/> Government</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"/> Sales & Marketing</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"/> Healthcare</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-amber-500"/> Finance</label>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Location</p>
+            <select class="form-input text-sm">
+              <option>All Locations</option>
+              <option>Quetta</option>
+              <option>Karachi</option>
+              <option>Islamabad</option>
+              <option>Lahore</option>
+              <option>Remote</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+      <!-- Job Listings -->
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-5">
+          <p class="text-sm text-gray-500"><span class="font-semibold text-gray-800">24 jobs</span> found</p>
+          <select class="form-input text-sm w-40">
+            <option>Most Recent</option>
+            <option>Best Match</option>
+            <option>Salary: High</option>
+          </select>
+        </div>
+        <div class="space-y-4" id="all-jobs-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE: JOB DETAIL -->
+<!-- ═══════════════════════════════════════ -->
+<div id="page-detail" class="hidden">
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    <button onclick="showPage('jobs')" class="text-sm flex items-center gap-2 mb-8" style="color:#C0461A;">
+      ← Back to Jobs
+    </button>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-2 space-y-6" id="job-detail-main"></div>
+      <div>
+        <div class="bg-white rounded-xl border border-gray-100 p-6 sticky top-20" id="job-detail-side"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE: POST A JOB -->
+<!-- ═══════════════════════════════════════ -->
+<div id="page-post" class="hidden">
+  <div class="max-w-3xl mx-auto px-6 py-12">
+    <p class="section-label mb-2">For Employers</p>
+    <h2 class="text-3xl font-bold mb-2" style="font-family:'Playfair Display',serif;">Post a Job Listing</h2>
+    <p class="text-sm text-gray-500 mb-8">Fill in the details below. Your listing goes live after review (usually within 2 hours).</p>
+    <div class="bg-white rounded-xl border border-gray-100 p-8 space-y-6">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label>Company Name *</label><input type="text" class="form-input" placeholder="e.g. National Bank of Pakistan"/></div>
+        <div><label>Job Title *</label><input type="text" class="form-input" placeholder="e.g. Frontend Developer"/></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label>Location *</label><input type="text" class="form-input" placeholder="e.g. Quetta, Balochistan"/></div>
+        <div><label>Job Type *</label>
+          <select class="form-input"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option><option>Internship</option></select>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div><label>Category *</label>
+          <select class="form-input"><option>IT & Software</option><option>Education</option><option>Government</option><option>Sales & Marketing</option><option>Healthcare</option><option>Finance</option><option>Engineering</option><option>Other</option></select>
+        </div>
+        <div><label>Salary Range</label><input type="text" class="form-input" placeholder="e.g. PKR 50,000 – 80,000/mo"/></div>
+      </div>
+      <div><label>Job Description *</label><textarea rows="5" class="form-input resize-none" placeholder="Describe responsibilities, role overview, company culture…"></textarea></div>
+      <div><label>Requirements *</label><textarea rows="4" class="form-input resize-none" placeholder="Education, experience, skills required…"></textarea></div>
+      <div><label>Application Email / Link *</label><input type="text" class="form-input" placeholder="hr@company.com or https://…"/></div>
+      <div><label>Application Deadline</label><input type="date" class="form-input"/></div>
+      <div class="pt-2">
+        <button class="btn-primary px-8 py-3 text-sm">Publish Job Listing</button>
+        <p class="text-xs text-gray-400 mt-3">By submitting, you agree to our <a href="#" class="underline">Terms of Service</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE: CATEGORIES -->
+<!-- ═══════════════════════════════════════ -->
+<div id="page-categories" class="hidden">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <p class="section-label mb-2">Explore by Field</p>
+    <h2 class="text-3xl font-bold mb-2" style="font-family:'Playfair Display',serif;">Job Categories</h2>
+    <p class="text-sm text-gray-500 mb-10">Click any category to browse matching jobs.</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5" id="all-cats"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE: ABOUT -->
+<!-- ═══════════════════════════════════════ -->
+<div id="page-about" class="hidden">
+  <div class="max-w-4xl mx-auto px-6 py-12">
+    <p class="section-label mb-2">Our Story</p>
+    <h2 class="text-4xl font-bold mb-6" style="font-family:'Playfair Display',serif;">Bridging People <em style="color:#E8A020;">& Opportunity</em></h2>
+    <div class="divider mb-10"></div>
+    <div class="grid md:grid-cols-2 gap-12 text-sm leading-relaxed text-gray-600">
+      <div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3" style="font-family:'Playfair Display',serif;">Who We Are</h3>
+        <p>WorkBridge is a locally focused job portal built to connect job seekers in Balochistan and across Pakistan with verified employers. We believe that talent is everywhere — but opportunity isn't always. We're here to change that.</p>
+        <br/>
+        <p>Founded in 2024, our platform was born out of a frustration with impersonal mega-job-boards that ignore regional markets. WorkBridge is designed for local communities first.</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3" style="font-family:'Playfair Display',serif;">Our Mission</h3>
+        <p>To democratise access to employment opportunities — making it as easy for a fresh graduate in Quetta to land their first job as it is for someone in a major metro.</p>
+        <br/>
+        <p>We partner with government departments, NGOs, private companies and startups to list real, verified vacancies — all in one place.</p>
+      </div>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="rounded-xl p-6 text-center" style="background:#FDF0D5;">
+        <div class="text-3xl mb-3">🎯</div>
+        <h4 class="font-bold mb-1">Verified Listings</h4>
+        <p class="text-xs text-gray-500">Every job is reviewed before going live.</p>
+      </div>
+      <div class="rounded-xl p-6 text-center" style="background:#EAF2EC;">
+        <div class="text-3xl mb-3">🌍</div>
+        <h4 class="font-bold mb-1">Local Focus</h4>
+        <p class="text-xs text-gray-500">Built for Pakistani cities and districts.</p>
+      </div>
+      <div class="rounded-xl p-6 text-center" style="background:#EAF0FE;">
+        <div class="text-3xl mb-3">🤝</div>
+        <h4 class="font-bold mb-1">Free for Seekers</h4>
+        <p class="text-xs text-gray-500">Always free to browse and apply.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE: CONTACT -->
+<!-- ═══════════════════════════════════════ -->
+<div id="page-contact" class="hidden">
+  <div class="max-w-4xl mx-auto px-6 py-12">
+    <p class="section-label mb-2">Get in Touch</p>
+    <h2 class="text-3xl font-bold mb-2" style="font-family:'Playfair Display',serif;">Contact Us</h2>
+    <p class="text-sm text-gray-500 mb-10">We'd love to hear from you — whether you're a job seeker, employer, or just curious.</p>
+    <div class="grid md:grid-cols-2 gap-12">
+      <div class="bg-white rounded-xl border border-gray-100 p-8 space-y-5">
+        <div><label>Full Name *</label><input type="text" class="form-input" placeholder="Your name"/></div>
+        <div><label>Email Address *</label><input type="email" class="form-input" placeholder="you@example.com"/></div>
+        <div><label>Subject</label>
+          <select class="form-input"><option>General Inquiry</option><option>Job Posting Support</option><option>Technical Issue</option><option>Partnership</option><option>Other</option></select>
+        </div>
+        <div><label>Message *</label><textarea rows="5" class="form-input resize-none" placeholder="How can we help?"></textarea></div>
+        <button class="btn-primary px-8 py-3 text-sm w-full">Send Message</button>
+      </div>
+      <div class="space-y-6 text-sm">
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-lg" style="background:#FDF0D5;">📧</div>
+          <div><p class="font-semibold mb-1">Email Support</p><p class="text-gray-500">support@workbridge.pk<br/>info@workbridge.pk</p></div>
+        </div>
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-lg" style="background:#EAF2EC;">📍</div>
+          <div><p class="font-semibold mb-1">Office</p><p class="text-gray-500">Jinnah Road, Quetta,<br/>Balochistan, Pakistan</p></div>
+        </div>
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-lg" style="background:#EAF0FE;">📞</div>
+          <div><p class="font-semibold mb-1">Phone</p><p class="text-gray-500">+92-81-2820000<br/>Mon–Fri, 9am–6pm</p></div>
+        </div>
+        <div class="mt-6 rounded-xl p-5" style="background:#FDF0D5;">
+          <p class="font-semibold mb-1">⏱ Response Time</p>
+          <p class="text-xs text-gray-600">We typically respond within 24 hours on working days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════ -->
+<footer class="mt-16">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
+    <div>
+      <p class="text-lg font-bold text-white mb-3" style="font-family:'Playfair Display',serif;">Work<span style="color:#E8A020;">Bridge</span></p>
+      <p class="text-xs leading-relaxed" style="color:#8A7D6E;">Connecting local talent with real opportunity across Pakistan.</p>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider mb-4" style="color:#6A5E50;">Platform</p>
+      <div class="space-y-2">
+        <p><a onclick="showPage('jobs')" class="footer-link cursor-pointer">Find Jobs</a></p>
+        <p><a onclick="showPage('post')" class="footer-link cursor-pointer">Post a Job</a></p>
+        <p><a onclick="showPage('categories')" class="footer-link cursor-pointer">Categories</a></p>
+      </div>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider mb-4" style="color:#6A5E50;">Company</p>
+      <div class="space-y-2">
+        <p><a onclick="showPage('about')" class="footer-link cursor-pointer">About Us</a></p>
+        <p><a onclick="showPage('contact')" class="footer-link cursor-pointer">Contact</a></p>
+        <p><a href="#" class="footer-link">Privacy Policy</a></p>
+      </div>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider mb-4" style="color:#6A5E50;">Accounts</p>
+      <div class="space-y-2">
+        <p><a onclick="showModal('login')" class="footer-link cursor-pointer">Log In</a></p>
+        <p><a onclick="showModal('signup')" class="footer-link cursor-pointer">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="border-t" style="border-color:#2E2418;">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-2">
+      <p class="text-xs" style="color:#6A5E50;">© 2025 WorkBridge. All rights reserved.</p>
+      <p class="text-xs" style="color:#6A5E50;">Made with ❤️ in Quetta, Pakistan</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- MODAL: LOGIN / SIGNUP -->
+<!-- ═══════════════════════════════════════ -->
+<div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden" onclick="event.stopPropagation()">
+    <div class="flex border-b border-gray-100">
+      <button class="tab-btn flex-1 active" id="tab-login" onclick="switchTab('login')">Log In</button>
+      <button class="tab-btn flex-1" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <!-- Login Form -->
+    <div id="modal-login" class="p-8 space-y-4">
+      <h3 class="text-xl font-bold" style="font-family:'Playfair Display',serif;">Welcome Back</h3>
+      <div><label>Email</label><input type="email" class="form-input" placeholder="you@example.com"/></div>
+      <div><label>Password</label><input type="password" class="form-input" placeholder="••••••••"/></div>
+      <button class="btn-primary w-full py-3 text-sm mt-2">Log In</button>
+      <p class="text-center text-xs text-gray-400">Don't have an account? <a onclick="switchTab('signup')" class="underline cursor-pointer" style="color:#C0461A;">Sign up</a></p>
+    </div>
+    <!-- Signup Form -->
+    <div id="modal-signup" class="p-8 space-y-4 hidden">
+      <h3 class="text-xl font-bold" style="font-family:'Playfair Display',serif;">Create Account</h3>
+      <div class="flex gap-3 mb-2">
+        <button class="flex-1 py-2 text-sm rounded border-2 font-semibold" style="border-color:#E8A020;color:#E8A020;">Job Seeker</button>
+        <button class="flex-1 py-2 text-sm rounded border-2 font-semibold border-gray-200 text-gray-500" onmouseover="this.style.borderColor='#E8A020';this.style.color='#E8A020'" onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#6b7280'">Employer</button>
+      </div>
+      <div><label>Full Name</label><input type="text" class="form-input" placeholder="Your name"/></div>
+      <div><label>Email</label><input type="email" class="form-input" placeholder="you@example.com"/></div>
+      <div><label>Password</label><input type="password" class="form-input" placeholder="Min 8 characters"/></div>
+      <button class="btn-primary w-full py-3 text-sm mt-2">Create Account</button>
+      <p class="text-center text-xs text-gray-400">Already have an account? <a onclick="switchTab('login')" class="underline cursor-pointer" style="color:#C0461A;">Log in</a></p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════ -->
+<!-- JS -->
+<!-- ═══════════════════════════════════════ -->
+<script>
+const JOBS = [
+  { id:1, title:'Frontend Developer', company:'TechNova Pvt Ltd', location:'Quetta', type:'Full-time', cat:'IT & Software', salary:'PKR 70,000–100,000', posted:'2 days ago', logo:'💻', desc:'Build modern web UIs using React and Tailwind CSS. Join our growing product team.', req:['2+ years React experience','HTML/CSS proficient','Git knowledge','Portfolio required'], featured:true },
+  { id:2, title:'Primary School Teacher', company:'Beacon Light Academy', location:'Quetta', type:'Full-time', cat:'Education', salary:'PKR 40,000–55,000', posted:'1 day ago', logo:'📚', desc:'Teach grades 3–5 in English medium school. Passionate educators welcome.', req:['B.Ed or equivalent','English fluency','2+ years teaching experience'], featured:true },
+  { id:3, title:'District Officer (BPS-17)', company:'Government of Balochistan', location:'Quetta', type:'Full-time', cat:'Government', salary:'As per Government Scale', posted:'3 days ago', logo:'🏛️', desc:'Administrative position in the revenue department. NTS shortlisting required.', req:['Masters degree','NTS cleared','Pakistan nationality','Under 35 years'], featured:true },
+  { id:4, title:'Sales Executive', company:'Alpha Consumer Goods', location:'Karachi', type:'Full-time', cat:'Sales & Marketing', salary:'PKR 45,000 + Commission', posted:'5 days ago', logo:'📊', desc:'Drive B2C sales across assigned territory. Strong communication required.', req:['1+ year sales experience','Own motorcycle','Target-driven attitude'] },
+  { id:5, title:'Pharmacist', company:'City Health Clinic', location:'Quetta', type:'Part-time', cat:'Healthcare', salary:'PKR 35,000–50,000', posted:'1 week ago', logo:'🏥', desc:'Dispensing and patient counselling at busy urban clinic.', req:['Pharm-D degree','Pharmacy Council registration','Urdu & English fluency'] },
+  { id:6, title:'Junior Accountant', company:'Meridian Consulting', location:'Islamabad', type:'Remote', cat:'Finance', salary:'PKR 55,000–75,000', posted:'4 days ago', logo:'💰', desc:'Bookkeeping, invoicing, and monthly reporting using QuickBooks.', req:['B.Com or ACCA Part','QuickBooks experience','Attention to detail'] },
+  { id:7, title:'Android Developer', company:'AppForge Studio', location:'Remote', type:'Remote', cat:'IT & Software', salary:'PKR 90,000–130,000', posted:'Today', logo:'📱', desc:'Develop and maintain Android apps for clients across MENA region.', req:['Kotlin proficient','2+ years Android dev','Published apps on Play Store'] },
+  { id:8, title:'Civil Engineer', company:'Balochistan Development Authority', location:'Quetta', type:'Full-time', cat:'Engineering', salary:'PKR 80,000–110,000', posted:'2 days ago', logo:'🏗️', desc:'Supervise infrastructure projects including road and bridge construction.', req:['B.E Civil Engineering','PEC registered','3+ years site experience'] },
+];
+
+const CATS = [
+  { icon:'💻', name:'IT & Software', count:87, color:'#EAF0FE', accent:'#3255B5' },
+  { icon:'📚', name:'Education', count:62, color:'#EAF2EC', accent:'#2D7A4A' },
+  { icon:'🏛️', name:'Government', count:45, color:'#F3EFFE', accent:'#6B35C0' },
+  { icon:'📊', name:'Sales & Marketing', count:103, color:'#FEF3E2', accent:'#B05D0A' },
+  { icon:'🏥', name:'Healthcare', count:39, color:'#FEF0F0', accent:'#C0451A' },
+  { icon:'💰', name:'Finance', count:51, color:'#FDF0D5', accent:'#8A6000' },
+  { icon:'🏗️', name:'Engineering', count:34, color:'#F0F0F0', accent:'#444444' },
+  { icon:'🚛', name:'Logistics', count:28, color:'#EAF4FB', accent:'#1A6494' },
+];
+
+const typeBadge = t => {
+  if(t==='Full-time') return 'badge-full';
+  if(t==='Part-time') return 'badge-part';
+  if(t==='Remote') return 'badge-remote';
+  return 'badge-govt';
+};
+
+function renderJobCard(j, onclick=''){
+  return `<div class="job-card p-5 cursor-pointer" onclick="${onclick||`openDetail(${j.id})`}">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 rounded-lg flex items-center justify-center text-2xl shrink-0" style="background:#F5F0E8;">${j.logo}</div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 flex-wrap mb-1">
+          <h3 class="font-semibold text-sm text-gray-900 truncate">${j.title}</h3>
+          <span class="badge ${typeBadge(j.type)}">${j.type}</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-2">${j.company} · ${j.location}</p>
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold" style="color:#8A6000;">${j.salary}</p>
+          <p class="text-xs text-gray-400">${j.posted}</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCatCard(c){
+  return `<div class="cat-card p-6 text-center" style="background:${c.color};" onclick="showPage('jobs')">
+    <div class="text-3xl mb-3">${c.icon}</div>
+    <p class="font-semibold text-sm mb-1">${c.name}</p>
+    <p class="text-xs font-medium" style="color:${c.accent};">${c.count} jobs</p>
+  </div>`;
+}
+
+// Render on load
+document.getElementById('featured-jobs').innerHTML = JOBS.filter(j=>j.featured).map(j=>renderJobCard(j)).join('');
+document.getElementById('home-cats').innerHTML = CATS.slice(0,8).map(renderCatCard).join('');
+document.getElementById('all-jobs-list').innerHTML = JOBS.map(j=>renderJobCard(j)).join('');
+document.getElementById('all-cats').innerHTML = CATS.map(renderCatCard).join('');
+
+function openDetail(id){
+  const j = JOBS.find(x=>x.id===id);
+  if(!j) return;
+  document.getElementById('job-detail-main').innerHTML = `
+    <div class="bg-white rounded-xl border border-gray-100 p-8">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-xl flex items-center justify-center text-4xl" style="background:#F5F0E8;">${j.logo}</div>
+        <div>
+          <h2 class="text-2xl font-bold mb-1" style="font-family:'Playfair Display',serif;">${j.title}</h2>
+          <p class="text-sm text-gray-500">${j.company} · ${j.location}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mb-6">
+        <span class="badge ${typeBadge(j.type)} px-3 py-1">${j.type}</span>
+        <span class="badge px-3 py-1" style="background:#F5F0E8;color:#8A6000;">${j.cat}</span>
+      </div>
+      <h4 class="font-semibold mb-3">About the Role</h4>
+      <p class="text-sm text-gray-600 leading-relaxed mb-6">${j.desc}</p>
+      <h4 class="font-semibold mb-3">Requirements</h4>
+      <ul class="space-y-2">${j.req.map(r=>`<li class="flex items-start gap-2 text-sm text-gray-600"><span style="color:#E8A020;margin-top:2px;">✓</span>${r}</li>`).join('')}</ul>
+    </div>`;
+  document.getElementById('job-detail-side').innerHTML = `
+    <h4 class="font-semibold mb-4">Job Overview</h4>
+    <div class="space-y-3 text-sm text-gray-600 mb-6">
+      <div class="flex justify-between"><span class="text-gray-400">Salary</span><span class="font-medium text-gray-800">${j.salary}</span></div>
+      <div class="flex justify-between"><span class="text-gray-400">Type</span><span class="font-medium text-gray-800">${j.type}</span></div>
+      <div class="flex justify-between"><span class="text-gray-400">Location</span><span class="font-medium text-gray-800">${j.location}</span></div>
+      <div class="flex justify-between"><span class="text-gray-400">Posted</span><span class="font-medium text-gray-800">${j.posted}</span></div>
+    </div>
+    <button onclick="showModal('signup')" class="btn-primary w-full py-3 text-sm mb-3">Apply Now</button>
+    <button class="btn-outline w-full py-3 text-sm">Save Job</button>`;
+  showPage('detail');
+}
+
+// Pages
+const pages = ['home','jobs','detail','post','categories','about','contact'];
+function showPage(name){
+  pages.forEach(p => {
+    const el = document.getElementById('page-'+p);
+    if(el) el.classList.toggle('hidden', p!==name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Modal
+function showModal(tab){
+  document.getElementById('modal').classList.add('open');
+  switchTab(tab);
+}
+function closeModal(e){
+  if(e.target===document.getElementById('modal')) document.getElementById('modal').classList.remove('open');
+}
+function switchTab(tab){
+  ['login','signup'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('modal-'+t).classList.toggle('hidden',t!==tab);
+  });
+}
+
+// Filter chips
+document.querySelectorAll('.filter-chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    chip.closest('.flex').querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+ 
+</html>
